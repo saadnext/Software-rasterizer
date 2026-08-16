@@ -9,8 +9,7 @@ anti-aliasing: rectangles, filled circles, circle outlines, and lines are
 all drawn using analytic coverage tests rather than simple boolean
 in/out checks, so edges come out smooth instead of jagged.
 
-> Add a screenshot of `test_shapes.ppm` (exported as PNG) to `docs/` and
-> reference it here, e.g. `![demo](docs/demo.png)`.
+![demo](docs/demo.png)
 
 ## Features
 

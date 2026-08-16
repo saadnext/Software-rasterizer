@@ -4,3 +4,6 @@ bin/
 *.png
 *.jpg
 output.mp4
+
+# ...but keep the README preview image tracked.
+!docs/demo.png

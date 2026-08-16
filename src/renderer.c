@@ -32,6 +32,12 @@
 #include <string.h>
 #include <math.h>
 
+/* stb_image_write is a single-header library: exactly one translation
+ * unit must define STB_IMAGE_WRITE_IMPLEMENTATION before including it to
+ * pull in the actual function bodies, not just the declarations. */
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "stb_image_write.h"
+
 bool anti_aliasing_enabled = true;
 
 /* ------------------------------------------------------------------- */
@@ -90,6 +96,37 @@ void canvas_save_ppm(const uint32_t *pixels, const char *file_path)
 
     fclose(fp);
     printf("INFO: saved canvas to %s\n", file_path);
+}
+
+bool canvas_save_png(const uint32_t *pixels, const char *file_path)
+{
+    /* stb_image_write wants a flat, row-major array of RGB byte triplets
+     * (top-left origin), so unpack our 0xRRGGBB buffer into that layout
+     * before handing it off. */
+    uint8_t *rgb = malloc((size_t)CANVAS_PIXEL_COUNT * 3);
+    if (rgb == NULL) {
+        fprintf(stderr, "ERROR: failed to allocate PNG conversion buffer\n");
+        return false;
+    }
+
+    for (size_t i = 0; i < CANVAS_PIXEL_COUNT; ++i) {
+        uint32_t hex_color = pixels[i];
+        rgb[i * 3 + 0] = (hex_color >> 16) & 0xFF; /* red   */
+        rgb[i * 3 + 1] = (hex_color >> 8) & 0xFF;  /* green */
+        rgb[i * 3 + 2] = (hex_color) & 0xFF;       /* blue  */
+    }
+
+    int stride_bytes = CANVAS_WIDTH * 3;
+    int ok = stbi_write_png(file_path, CANVAS_WIDTH, CANVAS_HEIGHT, 3, rgb, stride_bytes);
+    free(rgb);
+
+    if (!ok) {
+        fprintf(stderr, "ERROR: failed to write PNG to %s\n", file_path);
+        return false;
+    }
+
+    printf("INFO: saved canvas to %s\n", file_path);
+    return true;
 }
 
 void canvas_display(const char *file_path)

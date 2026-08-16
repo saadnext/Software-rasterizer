@@ -57,6 +57,12 @@ void canvas_clear(uint32_t *pixels, uint32_t color);
 /** Writes the buffer out as a binary PPM (P6) image. */
 void canvas_save_ppm(const uint32_t *pixels, const char *file_path);
 
+/**
+ * Writes the buffer out as a PNG image (via stb_image_write). Returns
+ * true on success, false if the file could not be written.
+ */
+bool canvas_save_png(const uint32_t *pixels, const char *file_path);
+
 /** Opens the given image with the system's default viewer (uses `feh`). */
 void canvas_display(const char *file_path);
 

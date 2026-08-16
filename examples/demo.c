@@ -89,7 +89,7 @@ static void draw_corner_bracket(uint32_t *canvas, Vector2 corner, float dir_x,
 
 int main(void)
 {
-    const char *output_path = "test_shapes.ppm";
+    const char *png_path = "test_shapes.png";
     Vector2 center = {CANVAS_WIDTH / 2.0f, CANVAS_HEIGHT / 2.0f};
 
     uint32_t *canvas = canvas_create(CANVAS_WIDTH, CANVAS_HEIGHT);
@@ -125,9 +125,9 @@ int main(void)
     draw_circle_outline(canvas, center, 85, 3, COLOR_SUN_EDGE);
     draw_circle_outline(canvas, center, 55, 2, COLOR_BACKGROUND);
 
-    canvas_save_ppm(canvas, output_path);
+    canvas_save_png(canvas, png_path);
     free(canvas);
-    canvas_display(output_path);
+    canvas_display(png_path);
 
     return 0;
 }
